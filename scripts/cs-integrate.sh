@@ -23,7 +23,10 @@ git fetch "$remote" --quiet
 
 [[ -z "$(git status --porcelain)" ]] || die "working tree not clean"
 [[ -f "$pending_file" ]] || die "missing $pending_file"
-mapfile -t branches < <(grep -vE '^[[:space:]]*(#|$)' "$pending_file")
+branches=()
+while IFS= read -r line; do
+  branches+=("$line")
+done < <(grep -vE '^[[:space:]]*(#|$)' "$pending_file")
 [[ ${#branches[@]} -gt 0 ]] || die "pending list is empty"
 
 for b in "${branches[@]}"; do
