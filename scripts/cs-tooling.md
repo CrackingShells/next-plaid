@@ -45,5 +45,5 @@ cargo install --locked --force \
 
 ## Retirement
 
-`install/markdown-sections` (the pre-integration install branch) is tagged `cs-1.8.5-1` and
+`install/markdown-sections` (the pre-integration install branch) is tagged `cs-install-1.8.5` and
 deleted once the first `cs/integration` build is verified.
