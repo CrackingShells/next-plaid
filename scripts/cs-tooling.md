@@ -20,7 +20,7 @@ upstream PR merges; add one when a new PR branch exists.
 |:--|:--|:--|
 | `feat/markdown-sections` | lightonai/next-plaid#212 | open |
 | `feat/unit-range` | lightonai/next-plaid#214 | open |
-| `feat/match-lines` | draft, awaiting approval | complete, not opened |
+| `feat/match-lines` | lightonai/next-plaid#215 (draft) | open |
 
 ## Rebuild
 
