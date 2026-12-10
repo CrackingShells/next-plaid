@@ -1,0 +1,3 @@
+# Branches merged into cs/integration, in order. One per line.
+# Remove a line once its upstream PR merges.
+feat/markdown-sections
