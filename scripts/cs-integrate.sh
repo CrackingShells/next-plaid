@@ -29,8 +29,15 @@ while IFS= read -r line; do
 done < <(grep -vE '^[[:space:]]*(#|$)' "$pending_file")
 [[ ${#branches[@]} -gt 0 ]] || die "pending list is empty"
 
+refs=()
 for b in "${branches[@]}"; do
-  git rev-parse --verify --quiet "origin/$b" >/dev/null || die "branch origin/$b not found"
+  if git rev-parse --verify --quiet "origin/$b" >/dev/null; then
+    refs+=("origin/$b")
+  elif git rev-parse --verify --quiet "fork/$b" >/dev/null; then
+    refs+=("fork/$b")
+  else
+    die "branch $b not found on origin or fork"
+  fi
 done
 
 base_version=$(git show origin/main:Cargo.toml \
@@ -59,9 +66,10 @@ fi
 cd "$wt"
 git switch -C "$integration_branch" origin/main
 
-for b in "${branches[@]}"; do
-  say "merge:    origin/$b"
-  if ! git merge --no-ff --no-edit -m "integrate: $b" "origin/$b"; then
+for i in "${!branches[@]}"; do
+  b=${branches[$i]}
+  say "merge:    ${refs[$i]}"
+  if ! git merge --no-ff --no-edit -m "integrate: $b" "${refs[$i]}"; then
     git merge --abort || true
     die "merge conflict in $b; resolve or drop it and rerun"
   fi
