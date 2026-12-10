@@ -19,6 +19,8 @@ upstream PR merges; add one when a new PR branch exists.
 | Branch | Upstream PR | State |
 |:--|:--|:--|
 | `feat/markdown-sections` | lightonai/next-plaid#212 | open |
+| `feat/unit-range` | lightonai/next-plaid#214 | open |
+| `feat/match-lines` | stacked on #214 | in progress |
 
 ## Rebuild
 
