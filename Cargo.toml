@@ -4,7 +4,7 @@ exclude = ["vendor"]
 resolver = "2"
 
 [workspace.package]
-version = "1.8.5"
+version = "1.8.5+cs.1"
 edition = "2021"
 license = "Apache-2.0"
 repository = "https://github.com/lightonai/next-plaid"
